@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sticky Wall To-do App</title>
+
+    <!-- Google Font: Lexend -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="assets/style.css">
+
+</head>
+
+<body>
+
+    <!-- Main App Container -->
+    <div class="app-container">
+
+        <!-- Sidebar Start -->
+        <aside class="sidebar">
+
+            <!-- Logo -->
+            <div class="logo">
+                <i class="fa-solid fa-note-sticky"></i>
+                <h2>Sticky Wall</h2>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="sidebar-menu">
+
+                <button class="menu-item active" data-filter="all">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>All Tasks</span>
+                    <span class="badge" id="allCount">0</span>
+                </button>
+
+                <button class="menu-item" data-filter="pending">
+                    <i class="fa-regular fa-clock"></i>
+                    <span>Pending</span>
+                    <span class="badge" id="pendingCount">0</span>
+                </button>
+
+                <button class="menu-item" data-filter="completed">
+                    <i class="fa-solid fa-check-circle"></i>
+                    <span>Completed</span>
+                    <span class="badge" id="completedCount">0</span>
+                </button>
+
+                <div class="menu-divider"></div>
+
+                <button class="menu-item">
+                    <i class="fa-solid fa-list"></i>
+                    <span>Lists</span>
+                </button>
+
+                <button class="menu-item">
+                    <i class="fa-solid fa-tags"></i>
+                    <span>Tags</span>
+                </button>
+
+                <button class="menu-item">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </button>
+
+            </nav>
+
+            <!-- Sign Out -->
+            <div class="sidebar-bottom">
+                <button class="menu-item">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Sign Out</span>
+                </button>
+            </div>
+
+        </aside>
+        <!-- Sidebar End -->
+
+
+        <!-- Main Content Start -->
+        <main class="main-content">
+
+            <!-- Main Header -->
+            <header class="main-header">
+
+                <div>
+                    <h1>My Sticky Wall</h1>
+                    <p>Organize your thoughts and tasks.</p>
+                </div>
+
+                <!-- Search Input -->
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search notes..."
+                    >
+                </div>
+
+            </header>
+
+
+            <!-- Notes Grid Section -->
+            <section class="notes-grid" id="notesGrid">
+
+                <!-- Note 1 -->
+                <article class="note-card yellow">
+
+                    <div class="note-header">
+                        <span>Personal</span>
+                        <span class="note-status">Pending</span>
+                    </div>
+
+                    <h3>My First Note</h3>
+
+                    <p>
+                        Start organizing your daily tasks with Sticky Wall.
+                    </p>
+
+                    <div class="note-actions">
+                        <button class="done-btn">Done</button>
+                        <button class="delete-btn">Delete</button>
+                    </div>
+
+                </article>
+
+
+                <!-- Note 2 -->
+                <article class="note-card blue">
+
+                    <div class="note-header">
+                        <span>Study</span>
+                        <span class="note-status">Pending</span>
+                    </div>
+
+                    <h3>Study JavaScript</h3>
+
+                    <p>
+                        Practice JavaScript and learn DOM manipulation.
+                    </p>
+
+                    <div class="note-actions">
+                        <button class="done-btn">Done</button>
+                        <button class="delete-btn">Delete</button>
+                    </div>
+
+                </article>
+
+
+                <!-- Note 3 -->
+                <article class="note-card pink">
+
+                    <div class="note-header">
+                        <span>Personal</span>
+                        <span class="note-status">Completed</span>
+                    </div>
+
+                    <h3>Complete Assignment</h3>
+
+                    <p>
+                        Finish the assignment and submit it on time.
+                    </p>
+
+                    <div class="note-actions">
+                        <button class="done-btn">Done</button>
+                        <button class="delete-btn">Delete</button>
+                    </div>
+
+                </article>
+
+
+                <!-- Note 4 -->
+                <article class="note-card orange">
+
+                    <div class="note-header">
+                        <span>Work</span>
+                        <span class="note-status">Pending</span>
+                    </div>
+
+                    <h3>Learn HTML and CSS</h3>
+
+                    <p>
+                        Build a simple webpage using HTML and CSS.
+                    </p>
+
+                    <div class="note-actions">
+                        <button class="done-btn">Done</button>
+                        <button class="delete-btn">Delete</button>
+                    </div>
+
+                </article>
+
+
+                <!-- Add New Note Button -->
+                <button class="add-note-card" id="addNoteButton">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    <span>Add New Note</span>
+
+                </button>
+
+            </section>
+            <!-- Notes Grid Section End -->
+
+        </main>
+        <!-- Main Content End -->
+
+    </div>
+    <!-- Main App Container End -->
+
+
+    <!-- Add Note Modal Start -->
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <h2>Add New Note</h2>
+
+                <button id="closeModalButton">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+            <!-- Add Note Form -->
+            <form id="addTodoForm">
+
+                <label for="todoInput">Write your task</label>
+
+                <input
+                    type="text"
+                    id="todoInput"
+                    placeholder="Enter your task..."
+                >
+
+                <p id="formMessage"></p>
+
+                <button type="submit" class="submit-btn">
+                    Add Note
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+    <!-- Add Note Modal End -->
+
+
+    <!-- JavaScript File (We will write this later) -->
+    <script src="assets/script.js"></script>
+
+</body>
+
+</html>
